@@ -9,7 +9,7 @@ COPY tsconfig.base.json ./
 COPY packages/shared ./packages/shared
 COPY packages/sanctions ./packages/sanctions
 
-RUN npm install --workspaces --include-workspace-root
+RUN npm ci --workspaces --include-workspace-root
 RUN npm run build --workspace=@czagents/shared
 RUN npm run build --workspace=@czagents/sanctions
 
