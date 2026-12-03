@@ -78,7 +78,7 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
           node-version: "22" # install/build/test on the same Node version as CI
           registry-url: "https://registry.npmjs.org"
