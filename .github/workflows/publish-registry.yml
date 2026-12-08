@@ -14,16 +14,31 @@ name: Publish to MCP Registry
 on:
   push:
     tags: ["v*"]
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      package:
+        description: "Publish only this package (empty publishes all packages)"
+        required: false
+        type: string
 
 permissions:
   contents: read
 
 jobs:
   publish:
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    env:
+      MCP_PACKAGE: ${{ inputs.package }}
     steps:
       - uses: actions/checkout@v5
+
+      - name: Validate selected package
+        run: |
+          if [[ -n "$MCP_PACKAGE" ]]; then
+            [[ "$MCP_PACKAGE" =~ ^[a-z0-9-]+$ ]] || { echo "Invalid package name"; exit 1; }
+            [[ -f "packages/$MCP_PACKAGE/server.json" ]] || { echo "Package manifest not found"; exit 1; }
+          fi
 
       - name: Install mcp-publisher
         run: |
@@ -35,6 +50,10 @@ jobs:
       - name: Publish each package
         run: |
           PUB="$PWD/mcp-publisher"
+          if [[ -n "$MCP_PACKAGE" ]]; then
+            cd "packages/$MCP_PACKAGE"
+            exec "$PUB" publish
+          fi
           skipped=0
           for f in packages/*/server.json; do
             dir=$(dirname "$f"); name=$(basename "$dir")
