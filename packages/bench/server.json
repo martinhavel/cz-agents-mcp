@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.cz-agents/bench",
+  "title": "DocAI Bench",
+  "description": "Test how accurately your AI extracts data from documents, scored against reference answers.",
+  "version": "0.1.0",
+  "websiteUrl": "https://docaibench.app/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://bench.cz-agents.dev/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer API token from a DocAI Bench account (enter Bearer followed by the token).",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
