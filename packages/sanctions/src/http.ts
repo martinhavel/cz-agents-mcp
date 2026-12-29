@@ -220,6 +220,7 @@ async function main() {
       const server = buildSanctionsServer({ db, search, x402: x402Gate ?? undefined });
       transport = new StreamableHTTPServerTransport({
         sessionIdGenerator: () => newSessionId,
+        maxRequestBodySize: MAX_BODY_BYTES,
         enableJsonResponse: true,
         onsessioninitialized: (id) => {
           console.error(`[cz-agents/sanctions] new session: ${id} (tier=${auth.token.tier})`);

@@ -25,6 +25,7 @@ export function buildCnbServer(): McpServer {
     },
     {
       capabilities: { tools: {} },
+      maxToolInputElements: 10_000,
       instructions:
         'Czech National Bank (ČNB) daily FX rates. Use these tools to get official CZK exchange ' +
         'rates, convert between currencies, or fetch historical rates for invoicing/accounting. ' +

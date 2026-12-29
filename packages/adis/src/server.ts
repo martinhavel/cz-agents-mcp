@@ -18,6 +18,7 @@ export function buildAdisServer(client: AdisClient = new AdisClient()): McpServe
     },
     {
       capabilities: { tools: {} },
+      maxToolInputElements: 10_000,
       instructions:
         'Czech VAT-payer reliability check (nespolehlivý plátce DPH). Use whenever the user ' +
         'asks about VAT status, transparent bank accounts (§ 96a ZDPH), or "is this company a ' +

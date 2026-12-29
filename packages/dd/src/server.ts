@@ -89,6 +89,7 @@ export function buildDdServer(clients: DdClients, tier: DdTier = 'free', opts: D
     },
     {
       capabilities: { tools: {} },
+      maxToolInputElements: 10_000,
       instructions:
         'Czech company due-diligence aggregator. Combines ARES (legal data, statutory body, VAT, bank accounts), ' +
         'sanctions screening, and (optionally) ISIR insolvency check into a single risk-scored report. ' +

@@ -127,6 +127,7 @@ async function main() {
       const server = buildIsirServer(client);
       transport = new StreamableHTTPServerTransport({
         sessionIdGenerator: () => newSessionId,
+        maxRequestBodySize: MAX_BODY_BYTES,
         enableJsonResponse: true,
         onsessioninitialized: (id) => {
           console.error(`[cz-agents/isir] new session: ${id}`);

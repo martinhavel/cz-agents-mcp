@@ -99,6 +99,7 @@ async function main() {
       const server = buildAdisServer(client);
       transport = new StreamableHTTPServerTransport({
         sessionIdGenerator: () => newSessionId,
+        maxRequestBodySize: MAX_BODY_BYTES,
         enableJsonResponse: true,
         onsessioninitialized: (id) => {
           console.error(`[cz-agents/adis] new session: ${id}`);

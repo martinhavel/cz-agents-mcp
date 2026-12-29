@@ -234,6 +234,7 @@ async function main() {
       const server = buildAresServer({authorizeLookup});
       transport = new StreamableHTTPServerTransport({
         sessionIdGenerator: () => newSessionId,
+        maxRequestBodySize: MAX_BODY_BYTES,
         enableJsonResponse: true,
         onsessioninitialized: (id) => {
           console.error(`[cz-agents/ares] new session: ${id} ip=${clientIpEarly}`);

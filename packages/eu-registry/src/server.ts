@@ -72,6 +72,7 @@ export function buildEuRegistryServer(options: EuRegistryServerOptions = {}): Mc
     },
     {
       capabilities: { tools: {} },
+      maxToolInputElements: 10_000,
       instructions:
         'Non-Czech business registry lookup. Use for companies outside the Czech Republic. ' +
         'Supports GB (Companies House), SK (ORSR), PL (KRS), NL/IT/AT/ES/BE (VIES VAT lookup + GLEIF/LEI name search), LT (JAR open data with VIES/GLEIF fallback), DE (GLEIF/LEI), FR (SIRENE), NO (BRREG), DK (CVR), FI (PRH YTJ), EE (RIK open data), SE (Bolagsverket exact lookup + GLEIF name search). ' +

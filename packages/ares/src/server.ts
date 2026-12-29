@@ -28,6 +28,7 @@ export function buildAresServer(options:{authorizeLookup?:AresLookupAuthorizer;c
     },
     {
       capabilities: { tools: {} },
+      maxToolInputElements: 10_000,
       instructions:
         'Czech Business Register (ARES) lookup. Use these tools whenever the user mentions ' +
         'a Czech company, IČO (8-digit ID), DIČ (VAT), or needs to verify a Czech legal entity. ' +

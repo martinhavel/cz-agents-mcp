@@ -59,6 +59,7 @@ export function buildSanctionsServer(deps: ServerDeps): McpServer {
     },
     {
       capabilities: { tools: {} },
+      maxToolInputElements: 10_000,
       instructions:
         'Sanctions / KYC screening across EU consolidated list and OFAC SDN. ' +
         'Use these tools whenever the user asks about screening a person, company, or IČO ' +

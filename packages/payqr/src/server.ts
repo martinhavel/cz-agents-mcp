@@ -51,6 +51,7 @@ export function buildPayqrServer(x402?: X402Gate): McpServer {
     },
     {
       capabilities: { tools: {} },
+      maxToolInputElements: 10_000,
       instructions:
         'European Payment QR generator and QR utility tools. Deterministically create SPAYD ' +
         '(CZ/SK) or EPC/GiroCode (SEPA) payment QR codes, plain-text QR codes, Wi-Fi QR codes, ' +

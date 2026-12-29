@@ -314,6 +314,7 @@ async function main() {
       const server = buildDdServer(clients, ddTier, { audit,authorizeLookup });
       transport = new StreamableHTTPServerTransport({
         sessionIdGenerator: () => newSessionId,
+        maxRequestBodySize: MAX_BODY_BYTES,
         // Allow plain application/json responses for clients (e.g. Anthropic
         // Connector tester) that don't advertise text/event-stream. Without
         // this the SDK returns 406 Not Acceptable, which Claude.ai surfaces
