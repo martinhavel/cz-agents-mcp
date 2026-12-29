@@ -92,6 +92,7 @@ async function main() {
       const server = buildCnbServer();
       transport = new StreamableHTTPServerTransport({
         sessionIdGenerator: () => newSessionId,
+        maxRequestBodySize: MAX_BODY_BYTES,
         enableJsonResponse: true,
         onsessioninitialized: (id) => {
           registerSession(id, clientIpEarly, clientUaEarly);

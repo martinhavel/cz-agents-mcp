@@ -196,6 +196,7 @@ async function main() {
       const server = buildEuRegistryServer({adapters,authorizeLookup});
       transport = new StreamableHTTPServerTransport({
         sessionIdGenerator: () => newSessionId,
+        maxRequestBodySize: MAX_BODY_BYTES,
         enableJsonResponse: true,
         onsessioninitialized: (id) => {
           console.error(`[cz-agents/eu-registry] new session: ${id} ip=${clientIpEarly}`);

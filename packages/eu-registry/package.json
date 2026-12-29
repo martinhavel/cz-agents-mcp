@@ -44,7 +44,7 @@
   },
   "dependencies": {
     "@czagents/shared": "^0.1.11",
-    "@modelcontextprotocol/sdk": "^1.10.0",
+    "@modelcontextprotocol/sdk": "^1.32.0",
     "better-sqlite3": "^11.5.0",
     "stream-json": "^1.9.1",
     "unzipper": "^0.12.3",

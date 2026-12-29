@@ -32,6 +32,7 @@ export function buildRealEstateServer(_tier: RealEstateTier = 'free'): McpServer
     },
     {
       capabilities: { tools: {} },
+      maxToolInputElements: 10_000,
       instructions:
         'Czech distress real estate intelligence — free aggregate tools. ' +
         'Returns anonymised district-level statistics (insolvency counts, auction counts, price trends). ' +

@@ -13,6 +13,7 @@ export function buildIsirServer(client: IsirClient = new IsirClient()): McpServe
     },
     {
       capabilities: { tools: {} },
+      maxToolInputElements: 10_000,
       instructions:
         'Czech insolvency register (ISIR) lookup. Use whenever the user asks about insolvency, ' +
         'bankruptcy, debt restructuring, or "is this Czech company in trouble?". ' +

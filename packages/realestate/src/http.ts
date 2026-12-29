@@ -106,6 +106,7 @@ async function main() {
       const server = buildRealEstateServer('free');
       transport = new StreamableHTTPServerTransport({
         sessionIdGenerator: () => newSessionId,
+        maxRequestBodySize: MAX_BODY_BYTES,
         enableJsonResponse: true,
         onsessioninitialized: (id) => {
           console.error(`[cz-agents/realestate] new session: ${id} (tier=free)`);
@@ -122,22 +123,10 @@ async function main() {
       await server.connect(transport);
     }
 
-    let body: unknown;
-    try {
-      const chunks: Buffer[] = [];
-      for await (const chunk of req) chunks.push(chunk as Buffer);
-      const raw = Buffer.concat(chunks).toString('utf-8');
-      body = raw ? JSON.parse(raw) : undefined;
-    } catch (e) {
-      res.writeHead(400, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ error: 'invalid_json' }));
-      return;
-    }
-
     const clientIp = getClientIp(req);
     setRequestIp(clientIp);
     try {
-      await runWithIp(clientIp, () => transport.handleRequest(req, res, body));
+      await runWithIp(clientIp, () => transport.handleRequest(req, res));
     } finally {
       clearRequestIp();
     }
